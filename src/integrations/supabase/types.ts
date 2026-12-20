@@ -17,7 +17,7 @@ export type Database = {
       achievements: {
         Row: {
           created_at: string
-          criteria: Json
+          criteria: NonNullable<Json>
           description: string
           icon: string
           id: string
@@ -27,9 +27,10 @@ export type Database = {
           tier: string
           xp_reward: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          criteria: Json
+          criteria: NonNullable<Json>
           description: string
           icon: string
           id?: string
@@ -41,7 +42,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          criteria?: Json
+          criteria?: NonNullable<Json>
           description?: string
           icon?: string
           id?: string
@@ -67,6 +68,7 @@ export type Database = {
           type: string
           xp_reward: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -106,6 +108,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -138,6 +141,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -166,6 +170,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -191,6 +196,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           addressee_id: string
           created_at?: string
@@ -215,6 +221,7 @@ export type Database = {
           joined_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           household_id: string
           joined_at?: string
@@ -243,6 +250,7 @@ export type Database = {
           name: string
           owner_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -269,6 +277,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           household_id?: string | null
@@ -306,6 +315,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           days_before?: number
@@ -338,6 +348,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -390,6 +401,7 @@ export type Database = {
           user_id: string
           weight_kg: number
         }
+        ComputedFields: never
         Insert: {
           added_at?: string
           co2_impact?: string
@@ -430,6 +442,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -455,6 +468,7 @@ export type Database = {
           name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           checked?: boolean
           created_at?: string
@@ -489,6 +503,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -512,6 +527,7 @@ export type Database = {
           unlocked_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           achievement_id: string
           id?: string
@@ -544,6 +560,7 @@ export type Database = {
           week_streak: number
           xp_awarded: number
         }
+        ComputedFields: never
         Insert: {
           bonus_xp: number
           claimed_at?: string
@@ -571,6 +588,7 @@ export type Database = {
           user_id: string
           week_streak: number
         }
+        ComputedFields: never
         Insert: {
           last_completed_week?: string | null
           updated_at?: string
@@ -608,6 +626,7 @@ export type Database = {
           vpn_reason: string | null
           vpn_suspected: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           last_city?: string | null
@@ -661,6 +680,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -689,6 +709,7 @@ export type Database = {
           user_id: string
           xp: number
         }
+        ComputedFields: never
         Insert: {
           current_streak?: number
           items_consumed?: number
@@ -731,6 +752,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           environment?: string | null
           expires_at?: string | null
@@ -767,6 +789,7 @@ export type Database = {
           tag: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           granted_by?: string | null
@@ -855,13 +878,16 @@ export type Database = {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
       }
-      email_queue_dispatch: { Args: never; Returns: undefined }
+      email_queue_dispatch: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
       }
       get_admin_users_overview: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           active_items: number
           avatar_url: string
@@ -897,7 +923,7 @@ export type Database = {
         }[]
       }
       get_community_common_items: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           count: number
           name: string
@@ -905,7 +931,7 @@ export type Database = {
         }[]
       }
       get_community_impact: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           total_co2_saved_kg: number
           total_co2_wasted_kg: number
@@ -916,7 +942,7 @@ export type Database = {
         }[]
       }
       get_community_top_contributors: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           avatar_url: string
           display_name: string
@@ -927,7 +953,7 @@ export type Database = {
         }[]
       }
       get_community_weekly_trend: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           saved_kg: number
           wasted_kg: number
@@ -935,7 +961,7 @@ export type Database = {
         }[]
       }
       get_friends: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           avatar_url: string
           created_at: string
@@ -985,13 +1011,13 @@ export type Database = {
         }
         Returns: boolean
       }
-      is_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_household_member: {
         Args: { _hid: string; _uid: string }
         Returns: boolean
       }
       join_household: { Args: { _code: string }; Returns: string }
-      leave_household: { Args: never; Returns: undefined }
+      leave_household: { Args: Record<PropertyKey, never>; Returns: undefined }
       move_to_dlq: {
         Args: {
           dlq_name: string
