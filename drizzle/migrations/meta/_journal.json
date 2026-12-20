@@ -43,6 +43,13 @@
       "when": 1790828348155,
       "tag": "0005_meal_plans_and_status_time",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797728509455,
+      "tag": "0006_pin_email_queue_function_search_path",
+      "breakpoints": true
     }
   ]
 }
