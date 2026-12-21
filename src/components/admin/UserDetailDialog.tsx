@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
-import { X, Plus, UserX, Crown, Sparkles, Leaf, Tag as TagIcon, ShieldAlert } from "lucide-react";
+import { X, Plus, UserX, Crown, Sparkles, Leaf, Tag as TagIcon, ShieldAlert, Mail } from "lucide-react";
 import { toast } from "sonner";
 import { flagFor } from "@/lib/geo";
 
@@ -71,6 +71,7 @@ interface Props {
   onAddTag: (userId: string, tag: string) => Promise<{ error?: string }>;
   onRemoveTag: (userId: string, tag: string) => Promise<{ error?: string }>;
   onKick: (u: AdminUser) => void;
+  onEmail: (u: AdminUser) => void;
 }
 
 export function UserDetailDialog({
@@ -81,6 +82,7 @@ export function UserDetailDialog({
   onAddTag,
   onRemoveTag,
   onKick,
+  onEmail,
 }: Props) {
   const [customTag, setCustomTag] = useState("");
   const [busy, setBusy] = useState(false);
@@ -288,6 +290,15 @@ export function UserDetailDialog({
         </div>
 
         <Separator />
+
+        <Button
+          variant="outline"
+          className="w-full justify-start gap-2"
+          onClick={() => onEmail(user)}
+        >
+          <Mail className="h-4 w-4" />
+          Email this member
+        </Button>
 
         <Button
           variant="ghost"

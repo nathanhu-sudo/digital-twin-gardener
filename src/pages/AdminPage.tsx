@@ -5,11 +5,12 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ArrowLeft, Users, Package, Leaf, Trash2, RefreshCw, Shield, UserX, Activity, Percent, Cloud, Flame, TrendingUp, Trophy, PieChart as PieIcon, Globe, ShieldAlert } from "lucide-react";
+import { ArrowLeft, Users, Package, Leaf, Trash2, RefreshCw, Shield, UserX, Activity, Percent, Cloud, Flame, TrendingUp, Trophy, PieChart as PieIcon, Globe, ShieldAlert, Mail } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
 import { useState } from "react";
 import { toast } from "sonner";
 import { UserDetailDialog } from "@/components/admin/UserDetailDialog";
+import { AdminEmailDialog } from "@/components/admin/AdminEmailDialog";
 import { Badge } from "@/components/ui/badge";
 import { flagFor } from "@/lib/geo";
 
@@ -48,12 +49,13 @@ function Row({ label, value }: { label: string; value: React.ReactNode }) {
 
 const AdminPage = () => {
   const { user, signOut } = useAuth();
-  const { isAdmin, adminLoading, users, usersLoading, refetchUsers, kickUser, setUserPlan, addTag, removeTag } = useAdmin();
+  const { isAdmin, adminLoading, users, usersLoading, refetchUsers, kickUser, sendUserEmail, setUserPlan, addTag, removeTag } = useAdmin();
   const { data: community, loading: communityLoading, refreshing: communityRefreshing, refresh: refreshCommunity } = useCommunityImpact();
   const navigate = useNavigate();
   const [target, setTarget] = useState<{ id: string; email: string } | null>(null);
   const [kicking, setKicking] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [emailTarget, setEmailTarget] = useState<(typeof users)[number] | null>(null);
   const selected = users.find((u) => u.user_id === selectedId) ?? null;
 
   const handleKick = async () => {
@@ -567,16 +569,28 @@ const AdminPage = () => {
                             {u.last_activity ? new Date(u.last_activity).toLocaleDateString() : "—"}
                           </TableCell>
                           <TableCell className="text-right">
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              className="text-destructive hover:text-destructive gap-1"
-                              disabled={u.user_id === user?.id}
-                              onClick={() => setTarget({ id: u.user_id, email: u.email })}
-                            >
-                              <UserX className="h-4 w-4" />
-                              Kick
-                            </Button>
+                            <div className="flex items-center justify-end gap-1">
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                className="gap-1"
+                                onClick={() => setEmailTarget(u)}
+                                aria-label={`Email ${u.email}`}
+                              >
+                                <Mail className="h-4 w-4" />
+                                Email
+                              </Button>
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                className="text-destructive hover:text-destructive gap-1"
+                                disabled={u.user_id === user?.id}
+                                onClick={() => setTarget({ id: u.user_id, email: u.email })}
+                              >
+                                <UserX className="h-4 w-4" />
+                                Kick
+                              </Button>
+                            </div>
                           </TableCell>
                         </TableRow>
                       ))
@@ -589,6 +603,12 @@ const AdminPage = () => {
         </section>
       </main>
 
+      <AdminEmailDialog
+        user={emailTarget}
+        onOpenChange={(open) => !open && setEmailTarget(null)}
+        onSend={sendUserEmail}
+      />
+
       <UserDetailDialog
         user={selected}
         isSelf={selected?.user_id === user?.id}
@@ -596,6 +616,10 @@ const AdminPage = () => {
         onSetPlan={setUserPlan}
         onAddTag={addTag}
         onRemoveTag={removeTag}
+        onEmail={(u) => {
+          setSelectedId(null);
+          setEmailTarget(u);
+        }}
         onKick={(u) => {
           setSelectedId(null);
           setTarget({ id: u.user_id, email: u.email });

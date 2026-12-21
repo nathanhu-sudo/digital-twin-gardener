@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "./useAuth";
+import { validateAdminEmail } from "@/lib/adminEmail";
 
 export const TAG_PRESETS = ["VIP", "Founder", "Food Saver"] as const;
 
@@ -121,6 +122,36 @@ export function useAdmin() {
     return {};
   };
 
+  const sendUserEmail = async (
+    member: AdminUser,
+    subject: string,
+    message: string,
+  ): Promise<{ error?: string }> => {
+    const validationError = validateAdminEmail(subject, message);
+    if (validationError) return { error: validationError };
+
+    const { data, error } = await supabase.functions.invoke("send-transactional-email", {
+      body: {
+        templateName: "admin-message",
+        recipientEmail: member.email,
+        idempotencyKey: `admin-message-${member.user_id}-${crypto.randomUUID()}`,
+        templateData: {
+          displayName: member.display_name ?? "there",
+          subject: subject.trim(),
+          message: message.trim(),
+        },
+      },
+    });
+
+    const result = data as { error?: string; reason?: string } | null;
+    if (error) return { error: result?.error ?? error.message };
+    if (result?.error) return { error: result.error };
+    if (result?.reason === "email_suppressed") {
+      return { error: "This member has unsubscribed from app emails." };
+    }
+    return {};
+  };
+
   const setUserPlan = async (
     userId: string,
     plan: string,
@@ -189,6 +220,7 @@ export function useAdmin() {
     usersLoading,
     refetchUsers: fetchUsers,
     kickUser,
+    sendUserEmail,
     setUserPlan,
     addTag,
     removeTag,

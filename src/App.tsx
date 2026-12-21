@@ -10,6 +10,7 @@ import Landing from "./pages/Landing";
 import LandingDetailPage from "./pages/LandingDetailPage";
 import Auth from "./pages/Auth";
 import ResetPassword from "./pages/ResetPassword";
+import Unsubscribe from "./pages/Unsubscribe";
 import NotFound from "./pages/NotFound";
 import AdminPage from "./pages/AdminPage";
 import AchievementsPage from "./pages/AchievementsPage";
@@ -51,6 +52,7 @@ const App = () => (
           <Route path="/how-it-works" element={<LandingDetailPage kind="how" />} />
           <Route path="/auth" element={<Auth />} />
           <Route path="/reset-password" element={<ResetPassword />} />
+          <Route path="/unsubscribe" element={<Unsubscribe />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/privacy" element={<Privacy />} />
